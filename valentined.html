@@ -1,0 +1,24 @@
+<script>
+function generateLink() {
+    const message = encodeURIComponent(
+        document.getElementById("displayMessage").innerText
+    );
+    const border = encodeURIComponent(
+        document.querySelector(".gallery img")?.style.borderColor || "pink"
+    );
+
+    const url = `${location.origin}${location.pathname}?msg=${message}&border=${border}`;
+    navigator.clipboard.writeText(url);
+    alert("💌 Link copied! Send it to your Valentine.");
+}
+
+/* Load from URL */
+const params = new URLSearchParams(window.location.search);
+if (params.get("msg")) {
+    document.getElementById("displayMessage").innerText =
+        decodeURIComponent(params.get("msg"));
+}
+if (params.get("border")) {
+    changeBorder(decodeURIComponent(params.get("border")));
+}
+</script>
